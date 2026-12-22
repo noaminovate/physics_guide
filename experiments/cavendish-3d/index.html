@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cavendish Torsion Balance 3D Lab — physics_guide</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top Lab Header -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="badge">ACT 1 · BEAT 1</span>
+          <h1>Cavendish Torsion Balance — 3D RK4 Metrology Lab</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-cutaway" class="btn btn-accent active" title="Toggle glass enclosure cutaway view">
+            Inside Cutaway: ON
+          </button>
+          <div class="camera-group" role="group" aria-label="Camera Presets">
+            <button class="btn btn-sm cam-btn active" data-cam="overview">Overview</button>
+            <button class="btn btn-sm cam-btn" data-cam="cutaway">Interior Close-Up</button>
+            <button class="btn btn-sm cam-btn" data-cam="optical">Optical Lever (2θ)</button>
+            <button class="btn btn-sm cam-btn" data-cam="top">Top-Down Geometry</button>
+          </div>
+          <button id="btn-error-budget" class="btn btn-outline" aria-expanded="false">
+            Resolution &amp; Error Budget
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="workspace">
+        <!-- 3D Viewport + HUD -->
+        <section class="viewport-wrap">
+          <div id="canvas-container" aria-label="3D Cavendish Torsion Balance Viewport"></div>
+
+          <!-- Floating Live Telemetry HUD -->
+          <div class="hud-telemetry">
+            <div class="hud-metric">
+              <span class="label">Boom State</span>
+              <span id="hud-state" class="val val-state">NEUTRAL (0)</span>
+            </div>
+            <div class="hud-metric">
+              <span class="label">Deflection θ(t)</span>
+              <span id="hud-theta" class="val">0.000 mrad</span>
+            </div>
+            <div class="hud-metric">
+              <span class="label">Laser Spot s(t) = D tan(2θ)</span>
+              <span id="hud-spot" class="val val-laser">0.00 mm</span>
+            </div>
+            <div class="hud-metric">
+              <span class="label">Grav. Torque τ_g</span>
+              <span id="hud-torque" class="val">0.000e-10 N·m</span>
+            </div>
+            <div class="hud-metric">
+              <span class="label">Sim Time / Scale</span>
+              <span id="hud-time" class="val">0.0 s (40×)</span>
+            </div>
+          </div>
+
+          <!-- Legend Overlay -->
+          <div class="hud-legend">
+            <span><i class="dot dot-laser"></i> 632.8 nm Laser (2θ reflection)</span>
+            <span><i class="dot dot-lead"></i> Source Spheres M (Pb)</span>
+            <span><i class="dot dot-gold"></i> Test Masses m (W)</span>
+            <span><i class="dot dot-fiber"></i> Torsion Ribbon (κ)</span>
+          </div>
+
+          <!-- Collapsible Resolution & Error-Budget Drawer -->
+          <aside id="error-budget-drawer" class="drawer hidden" aria-label="Resolution and Error Budget">
+            <div class="drawer-header">
+              <div>
+                <h2>Resolution &amp; Quantitative Error Budget</h2>
+                <p class="muted">Operational rejection of Earth's g, 2θ optical gain, T₀ self-calibration &amp; live systematics</p>
+              </div>
+              <button id="btn-close-budget" class="btn btn-sm">✕</button>
+            </div>
+            <div id="error-budget-body" class="drawer-body"></div>
+          </aside>
+        </section>
+
+        <!-- Right Instrument Dock -->
+        <aside class="dock">
+          <!-- Boom & Simulation Controls -->
+          <section class="card">
+            <div class="card-header">
+              <h2>1. Apparatus &amp; Boom Control</h2>
+              <div class="sim-transport">
+                <button id="btn-pause" class="btn btn-sm">Pause</button>
+                <button id="btn-reset" class="btn btn-sm">Reset</button>
+                <button id="btn-kick" class="btn btn-sm" title="Apply tiny angular impulse for free-oscillation T0 measurement">Impulse</button>
+              </div>
+            </div>
+
+            <div class="boom-selector" role="group" aria-label="Source Boom Position">
+              <button id="btn-pos-a" class="btn boom-btn" data-pos="A">Position +A</button>
+              <button id="btn-pos-0" class="btn boom-btn active" data-pos="0">Neutral (Free T₀)</button>
+              <button id="btn-pos-b" class="btn boom-btn" data-pos="B">Position −B</button>
+            </div>
+
+            <div class="controls-grid">
+              <label class="control">
+                <div class="control-row">
+                  <span>Source Mass M (each)</span>
+                  <strong id="val-M">1.50 kg</strong>
+                </div>
+                <input id="slider-M" type="range" min="0.5" max="5.0" step="0.1" value="1.5" />
+              </label>
+
+              <label class="control">
+                <div class="control-row">
+                  <span>Separation r (center-to-center)</span>
+                  <strong id="val-r">4.65 cm</strong>
+                </div>
+                <input id="slider-r" type="range" min="4.65" max="12.0" step="0.05" value="4.65" />
+              </label>
+
+              <label class="control">
+                <div class="control-row">
+                  <span>Screen Distance D (Optical Lever)</span>
+                  <strong id="val-D">5.00 m</strong>
+                </div>
+                <input id="slider-D" type="range" min="1.5" max="8.0" step="0.25" value="5.0" />
+              </label>
+
+              <label class="control">
+                <div class="control-row">
+                  <span>Damping Ratio ζ (Air Drag)</span>
+                  <strong id="val-zeta">0.045</strong>
+                </div>
+                <input id="slider-zeta" type="range" min="0.01" max="0.40" step="0.005" value="0.045" />
+              </label>
+
+              <label class="control">
+                <div class="control-row">
+                  <span>Time Scale (RK4 Speed)</span>
+                  <strong id="val-speed">80×</strong>
+                </div>
+                <input id="slider-speed" type="range" min="1" max="250" step="1" value="80" />
+              </label>
+            </div>
+
+            <div class="toggles-row">
+              <label class="toggle">
+                <input id="chk-crosspull" type="checkbox" checked />
+                <span>Include Far-Sphere Cross-Pull</span>
+              </label>
+              <label class="toggle">
+                <input id="chk-noise" type="checkbox" />
+                <span>Air Convection &amp; Zero-Drift</span>
+              </label>
+              <label class="toggle">
+                <input id="chk-exaggerate" type="checkbox" checked />
+                <span>Visual 7× Angle Magnifier</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Live Oscilloscope -->
+          <section class="card">
+            <div class="card-header">
+              <h2>2. Live Laser Oscilloscope</h2>
+              <span id="scope-period" class="pill">T (meas): —</span>
+            </div>
+            <canvas id="scope-canvas" width="440" height="155"></canvas>
+            <div class="scope-footer">
+              <span>Trace: θ(t) [mrad] &amp; s(t) [mm]</span>
+              <span id="scope-eq">θ_eq (theory): 0.000 mrad</span>
+            </div>
+          </section>
+
+          <!-- Tabbed Metrology Lab: Differential +A/-B vs 1/r^2 Log-Log -->
+          <section class="card card-tabs">
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="extract">3. Differential +A/−B G Extraction</button>
+              <button class="tab-btn" data-tab="invsq">4. Non-Circular 1/r² Proof</button>
+            </div>
+
+            <!-- Tab 1: Differential +A/-B Self-Calibrated G Extraction -->
+            <div id="tab-extract" class="tab-panel active">
+              <p class="hint">
+                <strong>Self-Calibration Protocol (L3):</strong> Measure in-position period <em>T_A</em> (cancels unknown κ, k_g, and primary mass <em>m</em>), then capture equilibria in <strong>+A</strong> and <strong>−B</strong> to cancel zero-point drift.
+              </p>
+
+              <div class="capture-grid">
+                <div class="capture-box">
+                  <span class="label">Period T_A / T₀</span>
+                  <strong id="cap-T0">—</strong>
+                  <button id="btn-cap-T0" class="btn btn-xs">Capture T</button>
+                </div>
+                <div class="capture-box">
+                  <span class="label">State +A (θ₊ₐ)</span>
+                  <strong id="cap-A">—</strong>
+                  <button id="btn-cap-A" class="btn btn-xs">Record +A</button>
+                </div>
+                <div class="capture-box">
+                  <span class="label">State −B (θ₋ᵦ)</span>
+                  <strong id="cap-B">—</strong>
+                  <button id="btn-cap-B" class="btn btn-xs">Record −B</button>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button id="btn-auto-run" class="btn btn-accent btn-sm">Auto-Run Full +A/−B Sequence</button>
+                <label class="toggle toggle-inline">
+                  <input id="chk-apply-corr" type="checkbox" checked />
+                  <span>Apply Rod &amp; Cross-Pull Corrections</span>
+                </label>
+              </div>
+
+              <div class="result-panel">
+                <div class="result-row">
+                  <span>Differential Δθ = (θ₊ₐ − θ₋ᵦ)/2</span>
+                  <strong id="res-dtheta">—</strong>
+                </div>
+                <div class="result-row">
+                  <span>Cancelled Zero Offset (θ₊ₐ + θ₋ᵦ)/2</span>
+                  <strong id="res-offset">—</strong>
+                </div>
+                <div class="result-row result-highlight">
+                  <span>Extracted Ĝ</span>
+                  <strong id="res-G">—</strong>
+                </div>
+                <div class="result-row">
+                  <span>CODATA G (6.67430×10⁻¹¹) Residual</span>
+                  <strong id="res-err">—</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: 1/r^2 Non-Circular Power-Law Proof -->
+            <div id="tab-invsq" class="tab-panel">
+              <p class="hint">
+                Fits <code>Δθ(r) = A·rᵖ[1 − (1+4L²/r²)⁽ᵖ⁻¹⁾/²]</code> over <em>(A, p)</em> <strong>without pre-assuming p = −2</strong>, contrasted against raw log-log OLS (biased by growing cross-pull β(r)).
+              </p>
+              <div class="action-row">
+                <button id="btn-log-point" class="btn btn-sm">Log Current (r, |θ|)</button>
+                <button id="btn-run-sweep" class="btn btn-accent btn-sm">Run 6-Point r Sweep</button>
+                <button id="btn-clear-sweep" class="btn btn-sm">Clear</button>
+              </div>
+              <canvas id="loglog-canvas" width="440" height="165"></canvas>
+              <div class="result-panel">
+                <div class="result-row">
+                  <span>Raw Log-Log Slope (uncorrected β(r))</span>
+                  <strong id="invsq-slope">—</strong>
+                </div>
+                <div class="result-row result-highlight">
+                  <span>Non-Circular 2-Param Fit p (Theory: −2.000)</span>
+                  <strong id="invsq-slope-corr">—</strong>
+                </div>
+                <div class="result-row">
+                  <span>Goodness of Fit R² / Points N</span>
+                  <strong id="invsq-r2">—</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

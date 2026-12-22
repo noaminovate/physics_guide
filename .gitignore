@@ -1,0 +1,13 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+.vite/
+*.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.log
