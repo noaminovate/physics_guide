@@ -59,8 +59,8 @@ flowchart TD
     5. Fluid drag: Stokes linear ($\mathrm{Re} \ll 1$) vs. quadratic inertial ($\mathrm{Re} \gg 1$).
   - Cavendish Torsion Balance: orthogonal rejection of Earth's $g$, period $T_A$ self-calibration cancelling $\kappa$ and $m$, $2\theta$ optical lever, differential $+A/-B$ drift cancellation, non-circular $1/r^2$ exponent fit, quantitative error budget.
 
-#### Beat 2: Energy, Angular Momentum, Precession & Variational Mechanics `[NEXT]`
-- **Target File**: `guide/act1_beat2_angular_momentum_and_lagrangians.md` (to be authored after Beat 2 session)
+#### Beat 2: Energy, Angular Momentum, Precession & Variational Mechanics `[COMPLETE]`
+- **File**: `guide/act1_beat2_angular_momentum_and_lagrangians.md`
 - **Topics**:
   - Line integral of force $\int \mathbf{F}\cdot d\mathbf{r}$: Work-Energy Theorem (`L3`) vs. Conservative Vector Fields ($\nabla\times\mathbf{F} = \mathbf{0}$ on simply connected domains) vs. Mechanical Energy Conservation (`L3` under time-independent conservative forces).
   - Angular momentum $\mathbf{L} = \mathbf{r}\times\mathbf{p}$ and torque $\boldsymbol{\tau} = \mathbf{r}\times\mathbf{F} = d\mathbf{L}/dt$ (`L3`); internal torque cancellation requires **strong** Newton's 3rd Law (central forces, not merely $\mathbf{F}_{12} = -\mathbf{F}_{21}$!).
@@ -70,7 +70,8 @@ flowchart TD
 
 ---
 
-### Act 2 — Electromagnetism & Special Relativity `[PLANNED]`
+### Act 2 — Electromagnetism & Special Relativity `[COMPLETE]`
+- **File**: `guide/act2_electromagnetism_and_relativity.md`
 - **Topics**:
   - Operational definition of charge $q$ and fields $\mathbf{E}, \mathbf{B}$ via Lorentz force test-particle protocol ($\mathbf{F} = q(\mathbf{E} + \mathbf{v}\times\mathbf{B})$).
   - Maxwell's equations in differential and integral form (strict L1/L2/L3 split).
@@ -80,7 +81,8 @@ flowchart TD
 
 ---
 
-### Act 3 — Finite-Dimensional Quantum Mechanics & UNLOCK #1: NMR / MRI `[PLANNED]`
+### Act 3 — Finite-Dimensional Quantum Mechanics & UNLOCK #1: NMR / MRI `[COMPLETE]`
+- **File**: `guide/act3_quantum_spin_and_nmr.md`
 - **Topics**:
   - Sequential Stern-Gerlach experiments: operational falsification of classical continuous dipole projection $\to$ $\mathbb{C}^2$ Hilbert space, Hermitian observables, Pauli matrices $\{\sigma_x, \sigma_y, \sigma_z\}$, Born rule (`L2`), unitary time evolution $U(t) = e^{-iHt/\hbar}$ (`L2`).
   - Larmor precession of $\langle\mathbf{S}\rangle$ via Ehrenfest / Heisenberg equations matching classical $\dot{\mathbf{L}} = \boldsymbol{\Omega}\times\mathbf{L}$ identically for a spin-$1/2$ in uniform $\mathbf{B}_0$.
@@ -92,7 +94,8 @@ flowchart TD
 
 ---
 
-### Act 4 — Continuous Quantum Mechanics & UNLOCKS: Electron Microscope, Laser `[PLANNED]`
+### Act 4 — Continuous Quantum Mechanics & UNLOCKS: Electron Microscope, Laser `[COMPLETE]`
+- **File**: `guide/act4_continuous_qm_electron_microscope_laser.md`
 - **Topics**:
   - Infinite-dimensional $L^2(\mathbb{R}^3)$, canonical commutation $[\hat{x}, \hat{p}] = i\hbar$, Robertson–Schrödinger uncertainty relation (`L3` Cauchy–Schwarz theorem, not "measurement clumsiness").
   - Matter waves (de Broglie $\lambda = h/p$) & diffraction resolution limit $\to$ **UNLOCK: Electron Microscope (TEM/SEM)**.

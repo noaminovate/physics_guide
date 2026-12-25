@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Epistemic Science Guide — Operational Physics from Scaling to NMR &amp; Lasers</title>
+    <meta
+      name="description"
+      content="An operational, zero-circularity physics monograph with KaTeX mathematics, precision scientific illustrations, and live interactive laboratories covering Acts 0–4: Scaling, Classical Mechanics, Cavendish, Gyroscopes, Electromagnetism, Quantum Spin, NMR/MRI, Electron Microscopes, and Lasers."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <button id="btn-menu" class="menu-toggle" aria-label="Toggle chapter navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="3" y1="5" x2="17" y2="5" />
+            <line x1="3" y1="10" x2="17" y2="10" />
+            <line x1="3" y1="15" x2="17" y2="15" />
+          </svg>
+        </button>
+        <span class="mobile-title">Epistemic Science Guide</span>
+        <span class="mobile-act" id="mobile-act-label">Act 0</span>
+      </header>
+
+      <!-- Left Navigation Rail -->
+      <aside id="sidebar" class="sidebar" aria-label="Curriculum Navigation">
+        <div class="sidebar-brand">
+          <div class="brand-kicker">OPERATIONAL PHYSICS MONOGRAPH</div>
+          <a href="#overview" class="brand-title" data-route="overview">Epistemic Science Guide</a>
+          <p class="brand-sub">Zero-circularity physics from metrology to NMR, MRI, TEM &amp; Lasers.</p>
+        </div>
+
+        <nav class="nav-list" id="nav-list"></nav>
+
+        <div class="sidebar-legend">
+          <div class="legend-title">4-Layer Taxonomy</div>
+          <div class="legend-row"><span class="ltag l1">L1</span> Operational Definition</div>
+          <div class="legend-row"><span class="ltag l2">L2</span> Empirical Postulate</div>
+          <div class="legend-row"><span class="ltag l3">L3</span> Mathematical Theorem</div>
+          <div class="legend-row"><span class="ltag l4">L4</span> Regime Approximation</div>
+        </div>
+
+        <div class="sidebar-footer">
+          <a href="https://github.com/noaminovate/physics_guide" target="_blank" rel="noopener" class="repo-link">
+            View Source on GitHub ↗
+          </a>
+        </div>
+      </aside>
+
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <!-- Main Reading & Lab Surface -->
+      <main id="main-content" class="main-content" tabindex="-1">
+        <article id="chapter-root" class="chapter-container"></article>
+      </main>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

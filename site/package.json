@@ -1,0 +1,21 @@
+{
+  "name": "physics-guide-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Epistemic Science Guide — Interactive KaTeX monograph, SVG diagrams, and live physics laboratories (Acts 0–4: Scaling, Cavendish, Gyroscopes, E&M, NMR/MRI, Electron Microscope & Laser).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "katex": "^0.16.21",
+    "marked": "^15.0.6",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
